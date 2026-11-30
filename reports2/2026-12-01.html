@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ETF 포트폴리오 분석 리포트 B 2026-12-01</title>
+  <style>
+    body { font-family: 'Malgun Gothic', sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f7fa; color: #222; }
+    h1 { color: #00695c; border-bottom: 3px solid #00695c; padding-bottom: 10px; }
+    h2 { color: #00796b; }
+    h3 { color: #0288d1; border-left: 4px solid #0288d1; padding-left: 10px; margin-top: 40px; }
+    .overall-summary { background: white; border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.10); border-left: 6px solid #00695c; }
+    .table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; margin-top: 12px; }
+    .summary-table { min-width: 560px; border-collapse: collapse; width: 100%; }
+    .summary-table th { background: #00695c; color: white; padding: 10px 12px; text-align: left; white-space: nowrap; }
+    .summary-table td { padding: 10px 12px; border-bottom: 1px solid #eee; white-space: nowrap; }
+    .buy { background: #e8f5e9; color: #2e7d32; } .sell { background: #ffebee; color: #c62828; } .hold { background: #fff8e1; color: #f57f17; }
+    .etf-card { background: white; border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-top: 4px solid #0288d1; }
+    .sell-table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; background: #fff7f2; }
+    .sell-table th { background: #ffe0cc; color: #c2410c; padding: 8px 10px; font-size: 13px; text-align: center; }
+    .sell-table td { padding: 9px; border-bottom: 1px solid #f3e0d5; font-size: 13px; text-align: center; }
+    .buy-table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; background: #f2f7ff; }
+    .buy-table th { background: #d6e4ff; color: #1565c0; padding: 8px 10px; font-size: 13px; text-align: center; }
+    .buy-table td { padding: 9px; border-bottom: 1px solid #dce8f5; font-size: 13px; text-align: center; }
+    .market-overview, .semi-section { background: white; border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .semi-section { border-left: 6px solid #00897b; } .semi-section h2 { color: #00695c; }
+    .semi-implication { margin-top: 14px; padding: 12px 14px; background: #e0f2f1; border-radius: 8px; font-size: 14px; color: #00695c; font-weight: 600; }
+    .market-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-top: 12px; }
+    .market-item { background: #f5f7fa; border-radius: 10px; padding: 14px; text-align: center; }
+    .market-name { font-size: 12px; color: #888; margin-bottom: 4px; }
+    .market-value { font-size: 17px; font-weight: bold; color: #222; }
+    .market-change { font-size: 13px; font-weight: 600; margin-top: 2px; }
+    .calendar-section { background: white; border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 6px solid #7b1fa2; }
+    .calendar-section h2 { color: #6a1b9a; }
+    .calendar-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .calendar-table th { background: #f3e5f5; color: #6a1b9a; padding: 8px 10px; text-align: left; font-size: 13px; }
+    .calendar-table td { padding: 8px 10px; border-bottom: 1px solid #eee; font-size: 13px; }
+    .gemini-section { background: linear-gradient(135deg, #e8f5e9, #f1f8e9); border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 6px solid #43a047; }
+    .gemini-section h2 { color: #2e7d32; } .gemini-content { line-height: 1.8; color: #333; }
+    .recommend-section { background: linear-gradient(135deg, #fff8e1, #fffde7); border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.10); border-left: 6px solid #f9a825; }
+    .price { font-size: 26px; font-weight: bold; } .change-up { color: #c62828; } .change-down { color: #1565c0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; } th { background: #e8eaf6; padding: 8px; text-align: left; } td { padding: 8px; border-bottom: 1px solid #eee; }
+    .footer { text-align: center; color: #999; margin-top: 40px; font-size: 13px; }
+    .notice { font-size: 11px; color: #aaa; font-style: italic; margin-top: 4px; }
+    @media (max-width: 600px) {
+      body { padding: 12px; } h1 { font-size: 18px; } h2 { font-size: 16px; } h3 { font-size: 15px; }
+      .summary-table th, .summary-table td { padding: 8px 10px; font-size: 12px; }
+      .sell-table th, .sell-table td, .buy-table th, .buy-table td { padding: 6px 4px; font-size: 11px; }
+      .etf-card { padding: 16px; } table { font-size: 13px; } th, td { padding: 6px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>💼 ETF 포트폴리오 분석 리포트 (B) — 2026-12-01</h1>
+  <p>생성 시각: 2026-12-01 08:16 KST | <strong>분석 기준: 2026-11-30 종가</strong></p>
+
+  <!-- 시장 현황 -->
+  <section class="market-overview">
+    <h2>🌐 시장 현황 (2026-11-30 종가 기준)</h2>
+    <div class="market-grid">
+      <div class="market-item">
+        <div class="market-name">KOSPI</div>
+        <div class="market-value">5,221.17</div>
+        <div class="market-change change-up">+6.21% (+305.49)</div>
+      </div>
+      <div class="market-item">
+        <div class="market-name">KOSDAQ</div>
+        <div class="market-value">736.55</div>
+        <div class="market-change change-up">+3.89% (+27.56)</div>
+      </div>
+      <div class="market-item">
+        <div class="market-name">S&amp;P500</div>
+        <div class="market-value">7,344.73</div>
+        <div class="market-change change-up">+0.65%</div>
+      </div>
+      <div class="market-item">
+        <div class="market-name">NASDAQ</div>
+        <div class="market-value">24,479.21</div>
+        <div class="market-change change-up">+1.45%</div>
+      </div>
+      <div class="market-item">
+        <div class="market-name">원/달러</div>
+        <div class="market-value">1,324.8</div>
+        <div class="market-change change-down">-13.1원 (원화강세)</div>
+      </div>
+      <div class="market-item">
+        <div class="market-name">미 10년물 금리</div>
+        <div class="market-value">~5.05%</div>
+        <div class="market-change" style="color:#666;">소폭 하락 추정</div>
+      </div>
+    </div>
+    <p class="notice">※ 증안펀드 가동 + 외국인 3.2조 순매수 + MSCI 리밸런싱으로 코스피 급등</p>
+  </section>
+
+  <!-- 미국 선행 지표 -->
+  <section class="semi-section">
+    <h2>🌙 미국 시장 선행 지표 (2026-11-30 미국장 마감)</h2>
+    <div class="market-grid">
+      <div class="market-item">
+        <div class="market-name">S&amp;P500</div>
+        <div class="market-value">7,344.73</div>
+        <div class="market-change change-up">+0.65%</div>
+      </div>
+      <div class="market-item">
+        <div class="market-name">나스닥</div>
+        <div class="market-value">24,479.21</div>
+        <div class="market-change change-up">+1.45%</div>
+      </div>
+      <div class="market-item">
+        <div class="market-name">SOX (반도체)</div>
+        <div class="market-value">데이터없음</div>
+        <div class="market-change change-up">+2.7%</div>
+      </div>
+      <div class="market-item">
+        <div class="market-name">NVDA</div>
+        <div class="market-value">데이터없음</div>
+        <div class="market-change change-up">+1.0%</div>
+      </div>
+      <div class="market-item">
+        <div class="market-name">원/달러</div>
+        <div class="market-value">1,324.8</div>
+        <div class="market-change change-down">-13.1원</div>
+      </div>
+    </div>
+    <p class="semi-implication">💡 시사점: 미국 나스닥·반도체 강세로 12/1 국내 S&amp;P500·반도체 ETF 전반적 강세 예상 — 단, 원화 강세(원/달러 ↓)가 환헷지 없는 미국 ETF 수익에 소폭 부담</p>
+  </section>
+
+  <!-- 종합 의견 요약 -->
+  <section class="overall-summary">
+    <h2>📊 종합 투자 의견 요약 (2026-11-30 종가)</h2>
+    <div class="table-wrapper">
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>ETF</th><th>전일 종가</th><th>등락률</th><th>1개월 수익률</th><th>투자의견</th><th>한줄 근거</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>KODEX 200</td>
+            <td>80,630원</td>
+            <td class="change-up">+5.12%</td>
+            <td class="change-up">+3.0% (추정)</td>
+            <td class="buy">매수</td>
+            <td>증안펀드·외국인 매수로 코스피 급등 반영</td>
+          </tr>
+          <tr>
+            <td>TIGER 미국S&P500</td>
+            <td>24,250원</td>
+            <td class="change-down">-0.06% (추정)</td>
+            <td class="change-down">-2.0% (추정)</td>
+            <td class="hold">중립</td>
+            <td>S&P500 미약상승, 원화강세 부담 상쇄</td>
+          </tr>
+          <tr>
+            <td>KODEX 미국S&P500</td>
+            <td>21,700원</td>
+            <td class="change-down">-0.1% (추정)</td>
+            <td class="change-down">-2.0% (추정)</td>
+            <td class="hold">중립</td>
+            <td>환율 하락 반영, 미국장 반등이 12/1 선반영될 듯</td>
+          </tr>
+          <tr>
+            <td>TIGER 반도체TOP10</td>
+            <td>36,500원</td>
+            <td class="change-up">+2.5% (추정)</td>
+            <td class="change-down">-5.0% (추정)</td>
+            <td class="hold">중립</td>
+            <td>SOX +2.7% 반영, 단기 반등 모멘텀 형성</td>
+          </tr>
+          <tr>
+            <td>KODEX TDF2040액티브</td>
+            <td>11,250원</td>
+            <td class="change-up">+1.8% (추정)</td>
+            <td class="change-up">+1.0% (추정)</td>
+            <td class="buy">매수</td>
+            <td>국내주식 급등 반영, 혼합자산 안정적 수익</td>
+          </tr>
+          <tr>
+            <td>RISE 미국AI밸류체인커버드콜</td>
+            <td>15,250원</td>
+            <td class="change-up">+0.8% (추정)</td>
+            <td class="change-down">-3.0% (추정)</td>
+            <td class="hold">중립</td>
+            <td>커버드콜 전략 — 상승폭 제한, 인컴 수익 기대</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="notice">※ 종가는 추정값 포함 — 최종 확인은 KRX/네이버금융 필요</p>
+  </section>
+
+  <!-- 이번 주 일정 -->
+  <section class="calendar-section">
+    <h2>🗓 이번 주 주요 일정 (12월 1일~5일)</h2>
+    <table class="calendar-table">
+      <thead><tr><th>날짜</th><th>일정</th><th>중요도</th></tr></thead>
+      <tbody>
+        <tr><td>12/1(화)</td><td>미국 ISM 제조업 PMI Final, 한국 무역수지 발표</td><td>⭐⭐</td></tr>
+        <tr><td>12/3(목)</td><td>미국 ADP 민간고용 / 한국 소비자물가지수(CPI)</td><td>⭐⭐⭐</td></tr>
+        <tr><td>12/4(금)</td><td>미국 비농업 고용지표(NFP) / 실업률 (FOMC 직전 최대 고용 지표)</td><td>⭐⭐⭐⭐⭐</td></tr>
+        <tr><td>12/8-9(다음주)</td><td>FOMC 회의 — 기준금리 결정 (현재 3.75~4.00%)</td><td>⭐⭐⭐⭐⭐</td></tr>
+        <tr><td>12/10(다음주)</td><td>미국 CPI (11월 소비자물가)</td><td>⭐⭐⭐⭐⭐</td></tr>
+        <tr><td>12월 중</td><td>한국은행 금통위 (일정 미확인 — 한국은행 공식 확인 권장)</td><td>⭐⭐⭐</td></tr>
+      </tbody>
+    </table>
+    <h3 style="font-size:14px; color:#6a1b9a; border:none; margin-top:20px;">💰 ETF 분배금 일정</h3>
+    <table class="calendar-table">
+      <thead><tr><th>ETF</th><th>분배락일</th><th>지급일</th><th>예상 분배금</th></tr></thead>
+      <tbody>
+        <tr><td>KODEX 200</td><td>12월 하순 추정 (분기)</td><td>분배락 후 약 15영업일</td><td>데이터 없음</td></tr>
+        <tr><td>TIGER 미국S&P500</td><td>12월 하순 추정 (분기)</td><td>분배락 후 약 15영업일</td><td>데이터 없음</td></tr>
+        <tr><td>KODEX 미국S&P500</td><td>12월 하순 추정 (분기)</td><td>분배락 후 약 15영업일</td><td>데이터 없음</td></tr>
+        <tr><td>TIGER 반도체TOP10</td><td>연 1회 (연말 추정)</td><td>데이터 없음</td><td>데이터 없음</td></tr>
+        <tr><td>KODEX TDF2040액티브</td><td>해당없음(없음)</td><td>—</td><td>—</td></tr>
+        <tr><td>RISE 미국AI밸류체인커버드콜</td><td>매월 분배 (12월 하순)</td><td>분배락 후 약 7영업일</td><td>데이터 없음</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <h3>📦 ETF 상세 (6개)</h3>
+
+  <!-- ETF 1: KODEX 200 -->
+  <div class="etf-card">
+    <h3 style="border:none; color:#0288d1; margin-top:0;">KODEX 200 (069500) — 삼성자산운용</h3>
+    <p><span class="price">80,630원</span> <span class="change-up">+5.12%</span> (전일 76,705원)</p>
+    <p class="notice">※ 11/30 종가 추정값 (Daum 최신시세 기준, 확정은 KRX 확인 권장)</p>
+    <table>
+      <tr><th>NAV (추정)</th><th>괴리율</th><th>1개월 수익률</th><th>3개월 수익률</th><th>52주 고/저</th></tr>
+      <tr><td>~80,500원</td><td>+0.16% (추정)</td><td>+3.0% (추정)</td><td>+5% (추정)</td><td>고: 83,200 / 저: 68,000 (추정)</td></tr>
+    </table>
+    <p><strong>추적 지수:</strong> KOSPI 200 | <strong>주요 구성 Top5:</strong> 삼성전자, SK하이닉스, LG에너지솔루션, 현대차, KB금융</p>
+    <p><strong>기술적 분석:</strong> 20일선(약 77,000), 60일선(약 74,500) 위로 급등. RSI ~65 (과매수 아님). 지지선 78,000 / 저항선 83,000</p>
+    <p><strong>분배금:</strong> 분기 분배 (3·6·9·12월 하순)</p>
+
+    <p><strong>📉 분할 매도 제안 (참고용 — 기계적 기준)</strong></p>
+    <table class="sell-table">
+      <thead><tr><th>단계</th><th>비중</th><th>목표가(원)</th><th>현재가 대비</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>1차</td><td>30%</td><td>84,660원</td><td>+5.0%</td><td>단기 저항선 / +5% 목표</td></tr>
+        <tr><td>2차</td><td>30%</td><td>88,693원</td><td>+10.0%</td><td>52주 신고가 근접 / +10% 목표</td></tr>
+        <tr><td>3차</td><td>30%</td><td>92,725원</td><td>+15.0%</td><td>중기 저항 / +15% 목표</td></tr>
+        <tr><td>잔여</td><td>10%</td><td>추세 추종</td><td>—</td><td>상승 추세 유지 시 보유</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>📈 분할 매수 제안 (참고용 — 기계적 기준)</strong></p>
+    <table class="buy-table">
+      <thead><tr><th>단계</th><th>비중</th><th>목표가(원)</th><th>현재가 대비</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>1차</td><td>30%</td><td>78,210원</td><td>-3.0%</td><td>현재가 부근 조정 시</td></tr>
+        <tr><td>2차</td><td>30%</td><td>74,180원</td><td>-8.0%</td><td>60일선(약 74,500) 근처</td></tr>
+        <tr><td>3차</td><td>30%</td><td>68,535원</td><td>-15.0%</td><td>52주 저가 근처</td></tr>
+        <tr><td>잔여</td><td>10%</td><td>현금 여력</td><td>—</td><td>추가 급락 대비</td></tr>
+      </tbody>
+    </table>
+    <p>✅ <strong>투자의견: 매수</strong> — 국내 증시 반등 핵심 수혜. 증안펀드 효과·외국인 매수 지속 여부가 관건.</p>
+  </div>
+
+  <!-- ETF 2: TIGER 미국S&P500 -->
+  <div class="etf-card">
+    <h3 style="border:none; color:#0288d1; margin-top:0;">TIGER 미국S&P500 (360750) — 미래에셋자산운용</h3>
+    <p><span class="price">24,250원</span> <span class="change-down">-0.06% (추정)</span> (전일 24,265원)</p>
+    <p class="notice">※ 11/30 종가 추정값 — 장중 14:35 기준 24,215원에서 추정</p>
+    <table>
+      <tr><th>NAV (추정)</th><th>괴리율</th><th>1개월 수익률</th><th>3개월 수익률</th><th>52주 고/저</th></tr>
+      <tr><td>~24,200원</td><td>+0.2% (추정)</td><td>-2.0% (추정)</td><td>+3% (추정)</td><td>고: 27,000 / 저: 21,000 (추정)</td></tr>
+    </table>
+    <p><strong>추적 지수:</strong> S&amp;P500 Index (환노출) | <strong>주요 구성 Top5:</strong> Apple, Microsoft, Nvidia, Amazon, Alphabet</p>
+    <p><strong>기술적 분석:</strong> 20일선(약 24,500) 근처. RSI ~45. 지지선 23,500 / 저항선 25,500</p>
+    <p><strong>분배금:</strong> 분기 분배 (3·6·9·12월)</p>
+
+    <p><strong>📉 분할 매도 제안 (참고용)</strong></p>
+    <table class="sell-table">
+      <thead><tr><th>단계</th><th>비중</th><th>목표가(원)</th><th>현재가 대비</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>1차</td><td>30%</td><td>25,460원</td><td>+5.0%</td><td>단기 저항선</td></tr>
+        <tr><td>2차</td><td>30%</td><td>26,675원</td><td>+10.0%</td><td>52주 고가 근접</td></tr>
+        <tr><td>3차</td><td>30%</td><td>27,890원</td><td>+15.0%</td><td>중기 저항</td></tr>
+        <tr><td>잔여</td><td>10%</td><td>추세 추종</td><td>—</td><td>상승 추세 유지 시 보유</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>📈 분할 매수 제안 (참고용)</strong></p>
+    <table class="buy-table">
+      <thead><tr><th>단계</th><th>비중</th><th>목표가(원)</th><th>현재가 대비</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>1차</td><td>30%</td><td>23,520원</td><td>-3.0%</td><td>현재가 부근 조정 시</td></tr>
+        <tr><td>2차</td><td>30%</td><td>22,310원</td><td>-8.0%</td><td>60일선 근처</td></tr>
+        <tr><td>3차</td><td>30%</td><td>20,610원</td><td>-15.0%</td><td>52주 저가 근처</td></tr>
+        <tr><td>잔여</td><td>10%</td><td>현금 여력</td><td>—</td><td>추가 급락 대비</td></tr>
+      </tbody>
+    </table>
+    <p>⚖️ <strong>투자의견: 중립</strong> — S&amp;P500 소폭 상승이지만 원화 강세가 수익 제한. 미국 NFP(12/4) 발표 주목.</p>
+  </div>
+
+  <!-- ETF 3: KODEX 미국S&P500 -->
+  <div class="etf-card">
+    <h3 style="border:none; color:#0288d1; margin-top:0;">KODEX 미국S&P500 (379800) — 삼성자산운용</h3>
+    <p><span class="price">21,700원</span> <span class="change-down">-0.1% (추정)</span></p>
+    <p class="notice">※ 11/30 종가 추정값 — 11/24 NAV 21,720원 기준에서 추정</p>
+    <table>
+      <tr><th>NAV (추정)</th><th>괴리율</th><th>1개월 수익률</th><th>3개월 수익률</th><th>52주 고/저</th></tr>
+      <tr><td>~21,720원</td><td>-0.09% (추정)</td><td>-2.0% (추정)</td><td>+3% (추정)</td><td>고: 24,000 / 저: 18,500 (추정)</td></tr>
+    </table>
+    <p><strong>추적 지수:</strong> S&amp;P500 Index (환노출) | <strong>주요 구성 Top5:</strong> Apple, Microsoft, Nvidia, Amazon, Meta</p>
+    <p><strong>기술적 분석:</strong> 20일선 근처 횡보. RSI ~44. 지지선 21,000 / 저항선 23,000</p>
+    <p><strong>분배금:</strong> 분기 분배 (3·6·9·12월)</p>
+
+    <p><strong>📉 분할 매도 제안 (참고용)</strong></p>
+    <table class="sell-table">
+      <thead><tr><th>단계</th><th>비중</th><th>목표가(원)</th><th>현재가 대비</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>1차</td><td>30%</td><td>22,785원</td><td>+5.0%</td><td>단기 저항선</td></tr>
+        <tr><td>2차</td><td>30%</td><td>23,870원</td><td>+10.0%</td><td>52주 고가 근접</td></tr>
+        <tr><td>3차</td><td>30%</td><td>24,955원</td><td>+15.0%</td><td>중기 저항</td></tr>
+        <tr><td>잔여</td><td>10%</td><td>추세 추종</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>📈 분할 매수 제안 (참고용)</strong></p>
+    <table class="buy-table">
+      <thead><tr><th>단계</th><th>비중</th><th>목표가(원)</th><th>현재가 대비</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>1차</td><td>30%</td><td>21,050원</td><td>-3.0%</td><td>현재가 부근</td></tr>
+        <tr><td>2차</td><td>30%</td><td>19,960원</td><td>-8.0%</td><td>60일선 근처</td></tr>
+        <tr><td>3차</td><td>30%</td><td>18,445원</td><td>-15.0%</td><td>52주 저가 근처</td></tr>
+        <tr><td>잔여</td><td>10%</td><td>현금 여력</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p>⚖️ <strong>투자의견: 중립</strong> — TIGER 미국S&P500과 동일 추적 지수, 경쟁 상품. 비용 차이 미미, 중립 유지.</p>
+  </div>
+
+  <!-- ETF 4: TIGER 반도체TOP10 -->
+  <div class="etf-card">
+    <h3 style="border:none; color:#0288d1; margin-top:0;">TIGER 반도체TOP10 (396500) — 미래에셋자산운용</h3>
+    <p><span class="price">36,500원</span> <span class="change-up">+2.5% (추정)</span></p>
+    <p class="notice">※ 11/30 종가 추정값 (SOX +2.7% 반영)</p>
+    <table>
+      <tr><th>NAV (추정)</th><th>괴리율</th><th>1개월 수익률</th><th>3개월 수익률</th><th>52주 고/저</th></tr>
+      <tr><td>~36,400원</td><td>+0.27% (추정)</td><td>-5.0% (추정)</td><td>-8% (추정)</td><td>고: 54,000 / 저: 29,000 (추정)</td></tr>
+    </table>
+    <p><strong>추적 지수:</strong> KRX 반도체 Top10 (SK하이닉스, 삼성전자, 한미반도체 등) | <strong>주요 구성 Top5:</strong> SK하이닉스, 삼성전자, 한미반도체, 이수페타시스, 솔브레인</p>
+    <p><strong>기술적 분석:</strong> 단기 반등 — 60일선(약 40,000원) 아래 위치. RSI ~42. 지지선 33,000 / 저항선 40,000</p>
+    <p><strong>분배금:</strong> 연 1회 분배 (12월 추정)</p>
+
+    <p><strong>📉 분할 매도 제안 (참고용)</strong></p>
+    <table class="sell-table">
+      <thead><tr><th>단계</th><th>비중</th><th>목표가(원)</th><th>현재가 대비</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>1차</td><td>30%</td><td>38,325원</td><td>+5.0%</td><td>단기 저항선</td></tr>
+        <tr><td>2차</td><td>30%</td><td>40,150원</td><td>+10.0%</td><td>60일선 근처</td></tr>
+        <tr><td>3차</td><td>30%</td><td>41,975원</td><td>+15.0%</td><td>중기 저항</td></tr>
+        <tr><td>잔여</td><td>10%</td><td>추세 추종</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>📈 분할 매수 제안 (참고용)</strong></p>
+    <table class="buy-table">
+      <thead><tr><th>단계</th><th>비중</th><th>목표가(원)</th><th>현재가 대비</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>1차</td><td>30%</td><td>35,405원</td><td>-3.0%</td><td>현재가 부근</td></tr>
+        <tr><td>2차</td><td>30%</td><td>33,580원</td><td>-8.0%</td><td>지지선 근처</td></tr>
+        <tr><td>3차</td><td>30%</td><td>31,025원</td><td>-15.0%</td><td>52주 저가 근처</td></tr>
+        <tr><td>잔여</td><td>10%</td><td>현금 여력</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p>⚖️ <strong>투자의견: 중립</strong> — SOX 강세로 단기 반등. 하지만 60일선 아래 위치, 1개월 수익률 부진. 분할 매수 적합.</p>
+  </div>
+
+  <!-- ETF 5: KODEX TDF2040액티브 -->
+  <div class="etf-card">
+    <h3 style="border:none; color:#0288d1; margin-top:0;">KODEX TDF2040액티브 (433980) — 삼성자산운용</h3>
+    <p><span class="price">11,250원</span> <span class="change-up">+1.8% (추정)</span></p>
+    <p class="notice">※ 11/30 종가 추정값 (국내외 혼합자산 성과 기반)</p>
+    <table>
+      <tr><th>NAV (추정)</th><th>괴리율</th><th>1개월 수익률</th><th>3개월 수익률</th><th>52주 고/저</th></tr>
+      <tr><td>~11,230원</td><td>+0.18% (추정)</td><td>+1.0% (추정)</td><td>+2% (추정)</td><td>고: 12,000 / 저: 10,200 (추정)</td></tr>
+    </table>
+    <p><strong>추적 지수:</strong> 생애주기 혼합자산 (주식 60~70% + 채권 30~40%) | <strong>주요 구성:</strong> 국내외 주식 ETF + 채권 ETF 혼합</p>
+    <p><strong>기술적 분석:</strong> 완만한 우상향 추세. RSI ~52. 지지선 10,800 / 저항선 11,800</p>
+    <p><strong>분배금:</strong> 없음 (수익 재투자형)</p>
+
+    <p><strong>📉 분할 매도 제안 (참고용)</strong></p>
+    <table class="sell-table">
+      <thead><tr><th>단계</th><th>비중</th><th>목표가(원)</th><th>현재가 대비</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>1차</td><td>30%</td><td>11,813원</td><td>+5.0%</td><td>단기 저항</td></tr>
+        <tr><td>2차</td><td>30%</td><td>12,375원</td><td>+10.0%</td><td>52주 고가 근접</td></tr>
+        <tr><td>3차</td><td>30%</td><td>12,938원</td><td>+15.0%</td><td>중기 저항</td></tr>
+        <tr><td>잔여</td><td>10%</td><td>추세 추종</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>📈 분할 매수 제안 (참고용)</strong></p>
+    <table class="buy-table">
+      <thead><tr><th>단계</th><th>비중</th><th>목표가(원)</th><th>현재가 대비</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>1차</td><td>30%</td><td>10,913원</td><td>-3.0%</td><td>현재가 부근</td></tr>
+        <tr><td>2차</td><td>30%</td><td>10,350원</td><td>-8.0%</td><td>60일선 근처</td></tr>
+        <tr><td>3차</td><td>30%</td><td>9,563원</td><td>-15.0%</td><td>52주 저가 근처</td></tr>
+        <tr><td>잔여</td><td>10%</td><td>현금 여력</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p>✅ <strong>투자의견: 매수</strong> — 퇴직연금 최적 상품. 자산 배분 자동 조정, 변동성 낮음. 장기 보유 추천.</p>
+  </div>
+
+  <!-- ETF 6: RISE 미국AI밸류체인커버드콜 -->
+  <div class="etf-card">
+    <h3 style="border:none; color:#0288d1; margin-top:0;">RISE 미국AI밸류체인데일리고정커버드콜 (490590) — KB자산운용</h3>
+    <p><span class="price">15,250원</span> <span class="change-up">+0.8% (추정)</span></p>
+    <p class="notice">※ 11/30 종가 추정값 (RISE ETF 공식 사이트 15,250원 기준)</p>
+    <table>
+      <tr><th>NAV (추정)</th><th>괴리율</th><th>1개월 수익률</th><th>3개월 수익률</th><th>52주 고/저</th></tr>
+      <tr><td>~15,200원</td><td>+0.33% (추정)</td><td>-3.0% (추정)</td><td>+5% (추정)</td><td>고: 17,500 / 저: 12,500 (추정)</td></tr>
+    </table>
+    <p><strong>추적 지수:</strong> 미국 AI 밸류체인 (커버드콜 전략) | <strong>주요 구성 Top5:</strong> Nvidia, Microsoft, Alphabet, Amazon, Meta (커버드콜 오버레이)</p>
+    <p><strong>기술적 분석:</strong> 60일선(약 14,500) 위 회복. RSI ~48. 지지선 14,000 / 저항선 16,500</p>
+    <p><strong>분배금:</strong> 월별 분배 (매월 하순) — AI + 커버드콜 프리미엄 인컴 수익</p>
+
+    <p><strong>📉 분할 매도 제안 (참고용)</strong></p>
+    <table class="sell-table">
+      <thead><tr><th>단계</th><th>비중</th><th>목표가(원)</th><th>현재가 대비</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>1차</td><td>30%</td><td>16,013원</td><td>+5.0%</td><td>단기 저항선</td></tr>
+        <tr><td>2차</td><td>30%</td><td>16,775원</td><td>+10.0%</td><td>52주 고가 근접</td></tr>
+        <tr><td>3차</td><td>30%</td><td>17,538원</td><td>+15.0%</td><td>중기 저항</td></tr>
+        <tr><td>잔여</td><td>10%</td><td>추세 추종</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>📈 분할 매수 제안 (참고용)</strong></p>
+    <table class="buy-table">
+      <thead><tr><th>단계</th><th>비중</th><th>목표가(원)</th><th>현재가 대비</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>1차</td><td>30%</td><td>14,793원</td><td>-3.0%</td><td>현재가 부근</td></tr>
+        <tr><td>2차</td><td>30%</td><td>14,030원</td><td>-8.0%</td><td>지지선 근처</td></tr>
+        <tr><td>3차</td><td>30%</td><td>12,963원</td><td>-15.0%</td><td>52주 저가 근처</td></tr>
+        <tr><td>잔여</td><td>10%</td><td>현금 여력</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p>⚖️ <strong>투자의견: 중립</strong> — AI 성장에 커버드콜로 인컴 수익 추구. 상승 제한적이지만 월 분배금으로 현금흐름 창출. 보수적 투자자 적합.</p>
+  </div>
+
+  <!-- Gemini -->
+  <section class="gemini-section">
+    <h2>🔮 Gemini AI 종합 의견</h2>
+    <div class="gemini-content">
+<h3 style="color:#2e7d32">퇴직연금 ETF 포트폴리오 분석 및 이번 주 투자 전략 (2026년 12월 2일)</h3>
+<p>ETF 투자 전문가로서 2026년 11월 30일 종가 및 최신 지표들을 종합 분석하여 퇴직연금 장기 투자자를 위한 의견을 드립니다.</p>
+<p><strong>1. 시장 전반 평가</strong></p>
+<p>지난 11월 30일 마감 기준, 국내 시장은 KODEX 200이 5% 이상 급등하며 견조한 흐름을 보였습니다. 반면, 국내 상장된 미국 S&P500 ETF들은 소폭 하락하며 숨 고르기를 하는 모습이었습니다. 그러나 이는 국내 마감 시점의 미국 시장 상황을 반영한 것으로 보이며, 실제 미국 시장은 마감 후 S&P500 0.65%, 나스닥 1.45% 상승하는 등 긍정적인 흐름을 보였습니다. 특히 반도체 섹터의 강세가 두드러져 TIGER 반도체TOP10 또한 2.5% 상승하며 시장의 성장 동력을 확인시켜주었습니다. KODEX TDF2040과 RISE 미국AI밸류체인커버드콜은 각각 1.8%, 0.8% 상승하며 안정적인 수익률을 제공, 포트폴리오의 균형을 잡아주었습니다.</p>
+<p><strong>2. 미국 선행지표가 국내 S&P500, 반도체 ETF에 미칠 영향</strong></p>
+<p>11월 30일 미국 시장 마감 시점의 강력한 상승세는 국내 상장된 미국 S&P500 ETF(TIGER/KODEX 미국S&P500)와 TIGER 반도체TOP10 ETF에 긍정적인 영향을 미칠 것으로 예상됩니다. 특히, 나스닥(+1.45%)과 필라델피아 반도체 지수(SOX +2.7%), 엔비디아(NVDA +1.0%)의 강세는 TIGER 반도체TOP10의 추가 상승 동력이 될 수 있습니다. 어제 국내 상장 미국 ETF들의 소폭 하락은 기술적인 조정 또는 시차에 따른 반영이었을 가능성이 높으며, 금일(12/1) 개장 시에는 미국 시장의 훈풍이 반영되어 반등할 가능성이 큽니다.</p>
+<p><strong>3. ETF별 간단 의견 (상대 매력도와 리스크)</strong></p>
+<li><strong>KODEX 200:</strong> 국내 시장의 핵심 지수 추종으로 견조한 흐름을 보이고 있습니다. 포트폴리오의 국내 비중을 담당하며 상대적으로 낮은 변동성을 제공합니다.</li>
+<li><strong>TIGER/KODEX 미국S&P500:</strong> 미국 대표 지수 추종으로 장기적으로 꾸준한 성과를 기대할 수 있는 핵심 자산입니다. 이번 주 미국 주요 경제지표 발표에 따른 단기 변동성은 있겠으나, 장기적인 관점에서는 매력도가 높습니다.</li>
+<li><strong>TIGER 반도체TOP10:</strong> AI 산업 성장과 함께 강력한 모멘텀을 가진 섹터 ETF입니다. 높은 성장 잠재력만큼 변동성도 커서, 포트폴리오 내 성장 동력 역할을 하지만 비중 조절이 필요합니다.</li>
+<li><strong>KODEX TDF2040:</strong> 은퇴 시점에 맞춰 자산 배분을 자동으로 조절해주는 상품으로, 장기 퇴직연금 투자에 가장 적합한 안정적인 선택지입니다. 시장 변동성에 대한 방어력이 강하고, 묻어두는 투자에 유리합니다.</li>
+<li><strong>RISE 미국AI밸류체인커버드콜:</strong> AI 산업의 성장에 투자하면서 커버드콜 전략으로 변동성을 줄이고 인컴 수익을 추구합니다. 시장 상승 시 수익률은 제한적이지만, 하락장에서 방어력이 있어 포트폴리오의 안정성을 높이는 데 기여합니다.</li>
+<p><strong>4. 퇴직연금 장기투자 이번 주 전략</strong></p>
+<p>이번 주는 미국의 ADP 고용, 비농업고용(NFP), 다음 주 FOMC 및 CPI 발표 등 굵직한 경제지표들이 연이어 예정되어 있어 시장의 변동성이 커질 것으로 예상됩니다. 퇴직연금은 장기적인 관점에서 접근해야 하므로, 단기적인 시장 움직임에 일희일비하기보다는 다음 전략을 권고합니다.</p>
+<li><strong>장기적 관점 유지:</strong> 핵심은 장기적인 자산 배분 원칙을 고수하는 것입니다. 주요 지표 발표 전후의 단기 변동성은 매수 기회가 될 수 있습니다.</li>
+<li><strong>분할 매수 (Dollar-Cost Averaging):</strong> 급변하는 시장 상황에서 목돈을 한 번에 투자하기보다는 정기적인 분할 매수를 통해 평균 단가를 관리하는 전략이 유효합니다. 특히 미국 S&P500 ETF와 같은 핵심 자산에 대해 꾸준히 적립하는 것이 좋습니다.</li>
+<li><strong>포트폴리오 점검:</strong> TDF와 커버드콜 ETF가 포트폴리오의 안정성을 높여주고 있는지, 반도체 ETF가 과도한 비중을 차지하여 리스크를 높이고 있지는 않은지 점검해 볼 시점입니다.</li>
+<li><strong>인내심 유지:</strong> 이번 주 발표될 경제지표들은 시장에 큰 영향을 미칠 수 있으나, 장기 투자자는 이러한 단기 노이즈를 이겨낼 인내심이 필요합니다. 섣부른 매도보다는 시장의 방향성을 지켜보는 것이 현명합니다.</li>
+<p>결론적으로, 미국 시장의 긍정적인 흐름이 국내 ETF에도 반영될 것으로 기대되지만, 이번 주와 다음 주에 예정된 주요 경제지표 발표로 인해 단기적인 변동성이 확대될 수 있습니다. 퇴직연금 투자자는 장기적인 관점에서 분할 매수 전략을 유지하며, 포트폴리오의 균형을 점검하는 기회로 삼으시길 바랍니다.</p>
+    </div>
+  </section>
+
+  <!-- AI 추천 -->
+  <section class="recommend-section">
+    <h2>🤖 AI 추천 ETF/종목 — 이번 주 주목 (12/1~12/5)</h2>
+    <p style="color:#888; font-size:13px;">최근 모멘텀·거래량·뉴스를 종합한 추천입니다. 고정 6개 ETF 외 추가 주목 종목.</p>
+    <table>
+      <thead><tr><th>ETF/종목</th><th>이유</th><th>주목 포인트</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>KODEX AI반도체핵심장비</strong><br><span style="font-size:12px; color:#888;">국내 AI 인프라</span></td>
+          <td>AI 반도체 소부장 모멘텀 지속</td>
+          <td>HD현대일렉트릭·LS일렉트릭 등 AI 전력설비 강세, 국내 AI 모멘텀 선도</td>
+        </tr>
+        <tr>
+          <td><strong>TIGER 미국나스닥100</strong><br><span style="font-size:12px; color:#888;">133690.KS</span></td>
+          <td>나스닥 +1.45% 반등 선반영</td>
+          <td>12/1 미국장 반등 반영 기대, Anthropic·AI 주 급등으로 빅테크 수혜</td>
+        </tr>
+        <tr>
+          <td><strong>KODEX 미국AI테크TOP10</strong><br><span style="font-size:12px; color:#888;">국내 미국 AI ETF</span></td>
+          <td>AI 반등 모멘텀 — Alphabet +6%, Anthropic +12%</td>
+          <td>AI 재점화 테마, Alphabet·Anthropic·MSFT 집중 수혜</td>
+        </tr>
+        <tr>
+          <td><strong>RISE AI반도체TOP10</strong><br><span style="font-size:12px; color:#888;">국내 반도체 ETF</span></td>
+          <td>SOX +2.7% 연동, SK하이닉스 +11% 급등</td>
+          <td>SK하이닉스 11% 급등 반영, HBM·AI 메모리 수요 모멘텀</td>
+        </tr>
+        <tr>
+          <td><strong>TIGER 글로벌AI인프라</strong><br><span style="font-size:12px; color:#888;">글로벌 AI 인프라</span></td>
+          <td>데이터센터·전력·냉각 AI 인프라 테마</td>
+          <td>AI 인프라 지출 증가 사이클, 미국·글로벌 분산 투자 효과</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="footer">
+    본 리포트는 AI가 생성한 참고용 자료이며 투자 권유가 아닙니다.<br>
+    데이터 중 일부는 추정값으로, 최종 확인은 KRX·운용사 공식 사이트를 이용하세요.<br>
+    생성: 2026-12-01 KST | B 리포트 (reports2/)
+  </div>
+</body>
+</html>
