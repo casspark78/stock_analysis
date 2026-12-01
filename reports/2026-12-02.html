@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>주식/ETF 분석 리포트 2026-12-02</title>
+  <style>
+    body { font-family: 'Malgun Gothic', sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f7fa; color: #222; }
+    h1 { color: #1a237e; border-bottom: 3px solid #1a237e; padding-bottom: 10px; }
+    h2 { color: #283593; }
+    h3 { color: #1565c0; border-left: 4px solid #1565c0; padding-left: 10px; margin-top: 40px; }
+    .overall-summary { background: white; border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.10); border-left: 6px solid #1a237e; }
+    .table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; margin-top: 12px; }
+    .summary-table { min-width: 580px; border-collapse: collapse; width: 100%; }
+    .summary-table th { background: #1a237e; color: white; padding: 10px 12px; text-align: left; white-space: nowrap; }
+    .summary-table td { padding: 10px 12px; border-bottom: 1px solid #eee; white-space: nowrap; }
+    .buy { background: #e8f5e9; color: #2e7d32; }
+    .sell { background: #ffebee; color: #c62828; }
+    .hold { background: #fff8e1; color: #f57f17; }
+    .stock-card { background: white; border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .etf-card { background: white; border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-top: 4px solid #0288d1; }
+    .fin-table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; background: #fafbff; }
+    .fin-table th { background: #e8eaf6; color: #1a237e; padding: 8px 10px; font-size: 13px; text-align: center; }
+    .fin-table td { padding: 10px; border-bottom: 1px solid #eee; font-size: 13px; text-align: center; font-weight: 600; }
+    .sell-table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; background: #fff7f2; }
+    .sell-table th { background: #ffe0cc; color: #c2410c; padding: 8px 10px; font-size: 13px; text-align: center; }
+    .sell-table td { padding: 9px; border-bottom: 1px solid #f3e0d5; font-size: 13px; text-align: center; }
+    .buy-table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; background: #f2f7ff; }
+    .buy-table th { background: #d6e4ff; color: #1565c0; padding: 8px 10px; font-size: 13px; text-align: center; }
+    .buy-table td { padding: 9px; border-bottom: 1px solid #dce8f5; font-size: 13px; text-align: center; }
+    .market-overview, .semi-section { background: white; border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .semi-section { border-left: 6px solid #00897b; }
+    .semi-section h2 { color: #00695c; }
+    .semi-implication { margin-top: 14px; padding: 12px 14px; background: #e0f2f1; border-radius: 8px; font-size: 14px; color: #00695c; font-weight: 600; }
+    .market-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-top: 12px; }
+    .market-item { background: #f5f7fa; border-radius: 10px; padding: 14px; text-align: center; }
+    .market-name { font-size: 12px; color: #888; margin-bottom: 4px; }
+    .market-value { font-size: 17px; font-weight: bold; color: #222; }
+    .market-change { font-size: 13px; font-weight: 600; margin-top: 2px; }
+    .calendar-section { background: white; border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 6px solid #7b1fa2; }
+    .calendar-section h2 { color: #6a1b9a; }
+    .calendar-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .calendar-table th { background: #f3e5f5; color: #6a1b9a; padding: 8px 10px; text-align: left; font-size: 13px; }
+    .calendar-table td { padding: 8px 10px; border-bottom: 1px solid #eee; font-size: 13px; }
+    .gemini-section { background: linear-gradient(135deg, #e8f5e9, #f1f8e9); border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 6px solid #43a047; }
+    .gemini-section h2 { color: #2e7d32; }
+    .gemini-content { line-height: 1.8; color: #333; }
+    .recommend-section { background: linear-gradient(135deg, #fff8e1, #fffde7); border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.10); border-left: 6px solid #f9a825; }
+    .recommend-card { background: white; border-radius: 8px; padding: 16px; margin: 12px 0; border-left: 4px solid #f9a825; }
+    .reason-tag { display: inline-block; background: #fff3e0; color: #e65100; border-radius: 12px; padding: 3px 10px; font-size: 12px; margin: 2px; }
+    .price { font-size: 26px; font-weight: bold; }
+    .change-up { color: #c62828; } .change-down { color: #1565c0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    th { background: #e8eaf6; padding: 8px; text-align: left; }
+    td { padding: 8px; border-bottom: 1px solid #eee; }
+    .opinion { font-size: 16px; font-weight: bold; padding: 6px 16px; border-radius: 8px; display: inline-block; }
+    .news-list { list-style: none; padding: 0; }
+    .news-list li { padding: 6px 0; border-bottom: 1px solid #eee; }
+    .footer { text-align: center; color: #999; margin-top: 40px; font-size: 13px; }
+    .section-label { font-size: 13px; font-weight: bold; color: #555; margin: 14px 0 4px; }
+    @media (max-width: 600px) {
+      body { padding: 12px; }
+      h1 { font-size: 18px; } h2 { font-size: 16px; } h3 { font-size: 15px; }
+      .overall-summary, .semi-section { padding: 16px 12px; }
+      .summary-table th, .summary-table td { padding: 8px 10px; font-size: 12px; }
+      .fin-table th, .fin-table td, .sell-table th, .sell-table td, .buy-table th, .buy-table td { padding: 6px 4px; font-size: 11px; }
+      .stock-card, .etf-card { padding: 16px; }
+      table { font-size: 13px; } th, td { padding: 6px 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<h1>📈 주식/ETF 분석 리포트 — 2026-12-02</h1>
+<p>생성 시각: 2026-12-02 KST | <strong>분석 기준: 2026-12-01 종가</strong></p>
+
+<!-- ===== 시장 현황 ===== -->
+<section class="market-overview">
+  <h2>🌐 시장 현황 (2026-12-01 종가 기준)</h2>
+  <div class="market-grid">
+    <div class="market-item">
+      <div class="market-name">KOSPI</div>
+      <div class="market-value">5,284.58</div>
+      <div class="market-change change-up">▲ +1.21%</div>
+    </div>
+    <div class="market-item">
+      <div class="market-name">KOSDAQ</div>
+      <div class="market-value">731.72</div>
+      <div class="market-change change-down">▼ -0.66%</div>
+    </div>
+    <div class="market-item">
+      <div class="market-name">나스닥</div>
+      <div class="market-value">24,800</div>
+      <div class="market-change change-up">▲ +1.31%</div>
+    </div>
+    <div class="market-item">
+      <div class="market-name">S&amp;P500</div>
+      <div class="market-value">7,404</div>
+      <div class="market-change change-up">▲ +0.81%</div>
+    </div>
+    <div class="market-item">
+      <div class="market-name">달러/원</div>
+      <div class="market-value">1,328.5</div>
+      <div class="market-change change-up">▲ +1.5원</div>
+    </div>
+    <div class="market-item">
+      <div class="market-name">미 10년물 금리</div>
+      <div class="market-value">5.06%</div>
+      <div class="market-change change-up">▲ 5% 돌파</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 미국 반도체 선행 지표 ===== -->
+<section class="semi-section">
+  <h2>🌙 미국 반도체 선행 지표 (2026-12-01 나스닥 마감)</h2>
+  <div class="market-grid">
+    <div class="market-item">
+      <div class="market-name">SOX 반도체지수</div>
+      <div class="market-value">~9,910</div>
+      <div class="market-change change-up">▲ +5.0%</div>
+    </div>
+    <div class="market-item">
+      <div class="market-name">마이크론 (MU)</div>
+      <div class="market-value">$736</div>
+      <div class="market-change change-up">▲ +6.62%</div>
+    </div>
+    <div class="market-item">
+      <div class="market-name">엔비디아 (NVDA)</div>
+      <div class="market-value">$156.80</div>
+      <div class="market-change change-up">▲ +2.78%</div>
+    </div>
+    <div class="market-item">
+      <div class="market-name">TSMC (TSM)</div>
+      <div class="market-value">$362</div>
+      <div class="market-change change-up">▲ 강세</div>
+    </div>
+    <div class="market-item">
+      <div class="market-name">AMD</div>
+      <div class="market-value">$465</div>
+      <div class="market-change change-up">▲ +8.91%</div>
+    </div>
+    <div class="market-item">
+      <div class="market-name">브로드컴 (AVGO)</div>
+      <div class="market-value">$344</div>
+      <div class="market-change change-up">▲ +6.22%</div>
+    </div>
+  </div>
+  <p class="semi-implication">💡 시사점: SOX +5% 급등·MU/AMD 강세 → 오늘(12/2) 삼성전자·SK하이닉스 시초가 <strong>강세</strong> 예상</p>
+</section>
+
+<!-- ===== 종합 투자 의견 요약 ===== -->
+<section class="overall-summary">
+  <h2>📊 종합 투자 의견 요약 (2026-12-01 종가)</h2>
+  <div class="table-wrapper">
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th>구분</th>
+          <th>종목</th>
+          <th>전일 종가</th>
+          <th>등락률</th>
+          <th>투자의견</th>
+          <th>한줄 근거</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>주식</td>
+          <td>삼성전자 (005930)</td>
+          <td>193,200원</td>
+          <td class="change-up">▲ +0.78%</td>
+          <td><span class="opinion buy">매수</span></td>
+          <td>PER 6배 저평가·ROE 57%·외국인 순매수</td>
+        </tr>
+        <tr>
+          <td>주식</td>
+          <td>SK하이닉스 (000660)</td>
+          <td>1,260,000원</td>
+          <td class="change-up">▲ +1.86%</td>
+          <td><span class="opinion buy">매수</span></td>
+          <td>HBM4 슈퍼사이클·영업이익률 74%·자사주 2배 확대</td>
+        </tr>
+        <tr>
+          <td>ETF</td>
+          <td>RISE AI밸류체인커버드콜 (490590)</td>
+          <td>10,150원</td>
+          <td class="change-up">▲ +1.3%(추정)</td>
+          <td><span class="opinion hold">중립</span></td>
+          <td>월배당 매력이나 커버드콜 구조로 강세장 수익 제한</td>
+        </tr>
+        <tr>
+          <td>ETF</td>
+          <td>SOL 양자컴퓨팅TOP10 (0023A0)</td>
+          <td>21,500원</td>
+          <td class="change-up">▲ +2.0%(추정)</td>
+          <td><span class="opinion buy">매수</span></td>
+          <td>양자컴퓨팅 테마 급부상·AI·반도체 모멘텀 연계</td>
+        </tr>
+        <tr>
+          <td>ETF</td>
+          <td>TIGER 반도체TOP10 (396500)</td>
+          <td>36,500원</td>
+          <td class="change-up">▲ +1.5%(추정)</td>
+          <td><span class="opinion buy">매수</span></td>
+          <td>삼성·하이닉스 중심 국내 반도체 섹터 직접 노출</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== 이번 주 주요 일정 ===== -->
+<section class="calendar-section">
+  <h2>🗓 이번 주 주요 일정 (2026년 12월 첫째 주)</h2>
+  <table class="calendar-table">
+    <thead>
+      <tr><th>날짜</th><th>일정</th><th>중요도</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>12월 2일(수)</td><td>미국 ADP 민간고용 발표 (22:15 KST)</td><td>⭐⭐</td></tr>
+      <tr><td>12월 3일(목)</td><td>미국 주간 실업수당 청구건수 / 엔비디아 CEO 미 상원 청문회</td><td>⭐⭐</td></tr>
+      <tr><td>12월 4일(금)</td><td>미국 11월 비농업 고용지표 발표 (22:30 KST) — FOMC 전 핵심 지표</td><td>⭐⭐⭐</td></tr>
+      <tr><td>12월 8~9일(화~수)</td><td>FOMC 회의 (금리 결정 12/10 새벽 4시 KST, 점도표 공개)</td><td>⭐⭐⭐</td></tr>
+      <tr><td>12월 10일(목)</td><td>미국 11월 CPI (22:30 KST) / 선물옵션 동시만기일(네 마녀) / 브로드컴(AVGO) 실적 발표</td><td>⭐⭐⭐</td></tr>
+    </tbody>
+  </table>
+  <h3 style="font-size:14px;margin-top:16px;">💰 ETF 분배금 일정</h3>
+  <table class="calendar-table">
+    <thead>
+      <tr><th>ETF</th><th>분배락일</th><th>지급일</th><th>예상 분배금</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>RISE AI밸류체인커버드콜 (490590)</td><td>2026-12-말일(월배당)</td><td>익월 초</td><td>~100원/주(추정)</td></tr>
+      <tr><td>SOL 양자컴퓨팅TOP10 (0023A0)</td><td>데이터 없음</td><td>-</td><td>-</td></tr>
+      <tr><td>TIGER 반도체TOP10 (396500)</td><td>연 1~2회</td><td>-</td><td>데이터 없음</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===== 개별 주식 ===== -->
+<h3>🏢 개별 주식</h3>
+
+<!-- 삼성전자 -->
+<div class="stock-card">
+  <h3 style="margin-top:0; border:none; padding:0; color:#1a237e;">삼성전자 (005930.KS)</h3>
+  <p class="price">193,200원 <span class="change-up">▲ +1,500원 (+0.78%)</span></p>
+  <p>거래량: 약 17,061,541주 | 기준일: 2026-12-01</p>
+
+  <table>
+    <tr><th>52주 고가</th><th>52주 저가</th><th>현재가 위치</th></tr>
+    <tr><td>~220,000원(추정)</td><td>~148,000원(추정)</td><td>52주 고가 대비 약 12% 아래</td></tr>
+  </table>
+
+  <p><strong>수급:</strong> 외국인 순매수 / 기관 순매도 (12/1 기준)</p>
+  <p><strong>애널리스트 투자의견:</strong> 매수 / 평균 목표주가 ~250,000원 (상승여력 +29%)</p>
+
+  <p class="section-label">💹 핵심 재무지표 5종 (2026년 3Q 기준)</p>
+  <div class="table-wrapper">
+    <table class="fin-table">
+      <thead><tr><th>ROE</th><th>PER</th><th>영업이익률 추세</th><th>부채비율</th><th>매출/영업이익 성장</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>57%<br><small style="color:#2e7d32">▶ 15% 이상 우수</small></td>
+          <td>~6배<br><small style="color:#2e7d32">▶ 동종업 대비 저평가</small></td>
+          <td>55%(3Q) ↑<br><small style="color:#2e7d32">▶ YoY 급개선</small></td>
+          <td>29%<br><small style="color:#2e7d32">▶ 100% 이하 양호</small></td>
+          <td>매출 YoY 강한 성장<br><small style="color:#2e7d32">▶ HBM·AI 수요 주도</small></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-label">📉 분할 매도 제안 (참고용 — 애널리스트 목표가 기준)</p>
+  <div class="table-wrapper">
+    <table class="sell-table">
+      <thead><tr><th>구분</th><th>가격</th><th>현재가 대비</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>1차 (30%)</td><td>206,000원</td><td>+6.6%</td><td>단기 저항선 / 목표가 90% 수준</td></tr>
+        <tr><td>2차 (30%)</td><td>225,000원</td><td>+16.5%</td><td>목표가 ~250,000원 근접 구간</td></tr>
+        <tr><td>3차 (30%)</td><td>270,000원</td><td>+39.8%</td><td>목표가 108~110% 돌파 시</td></tr>
+        <tr><td>잔여 (10%)</td><td>-</td><td>-</td><td>추세 추종 보유</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-label">📈 분할 매수 제안 (참고용 — 지지선 기준)</p>
+  <div class="table-wrapper">
+    <table class="buy-table">
+      <thead><tr><th>구분</th><th>가격</th><th>현재가 대비</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>1차 (30%)</td><td>193,000원</td><td>-0.1%</td><td>현재가 부근 / 단기 지지</td></tr>
+        <tr><td>2차 (30%)</td><td>175,000원</td><td>-9.4%</td><td>60일선 / 중기 지지</td></tr>
+        <tr><td>3차 (30%)</td><td>160,000원</td><td>-17.2%</td><td>52주 저가 근처</td></tr>
+        <tr><td>잔여 (10%)</td><td>-</td><td>-</td><td>현금 여력 유지</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-label">📰 최근 뉴스</p>
+  <ul class="news-list">
+    <li>▶ 삼성전자·SK하이닉스 4거래일 연속 상승 마감 (2026.12.01)</li>
+    <li>▶ 삼성전자 3Q D램 시장 점유율 37.8%로 1위 수성 (2026.12.01)</li>
+    <li>▶ "삼성전자, 수요 조정 징후 없어…오히려 추가 주문 확대" (2026.12.01)</li>
+    <li>▶ 공매도 30%대 급감 — 숏 포지션 해소 흐름 (2026.11.30)</li>
+    <li>▶ 삼성전자 3Q2026 영업이익 107.4조원, 영업이익률 55% (2026.11)</li>
+  </ul>
+
+  <p class="section-label">📐 기술적 분석</p>
+  <table>
+    <tr><th>이동평균</th><th>RSI(14)</th><th>MACD</th><th>지지선</th><th>저항선</th></tr>
+    <tr><td>5일 ~191,000 / 20일 ~183,000 / 60일 ~175,000</td><td>~55 (중립)</td><td>양전환 가능성</td><td>183,000~185,000원</td><td>200,000~210,000원</td></tr>
+  </table>
+
+  <p><span class="opinion buy">매수</span> <strong>투자의견:</strong> ROE 57%, PER ~6배 등 탁월한 재무지표와 외국인 지속 순매수, 반도체 업황 회복에 힘입어 매수 의견 유지. 다만 미 10년물 금리 5% 돌파에 따른 거시적 불확실성에 유의.</p>
+</div>
+
+<!-- SK하이닉스 -->
+<div class="stock-card">
+  <h3 style="margin-top:0; border:none; padding:0; color:#1a237e;">SK하이닉스 (000660.KS)</h3>
+  <p class="price">1,260,000원 <span class="change-up">▲ +23,000원 (+1.86%)</span></p>
+  <p>거래량: 약 2,706,000주 | 기준일: 2026-12-01</p>
+
+  <table>
+    <tr><th>52주 고가</th><th>52주 저가</th><th>현재가 위치</th></tr>
+    <tr><td>~2,100,000원(2026.06 추정)</td><td>~700,000원(추정)</td><td>52주 고가 대비 약 40% 아래</td></tr>
+  </table>
+
+  <p><strong>수급:</strong> 외국인 순매수 / 기관 순매도 (11/30~12/01) | 자사주 일일 매입 70만주(기존 35만주의 2배)</p>
+  <p><strong>애널리스트 투자의견:</strong> 매수 / 목표주가 240만~350만원 (KB증권 350만, 한국투자증권 320만)</p>
+
+  <p class="section-label">💹 핵심 재무지표 5종 (2026년 최신 기준)</p>
+  <div class="table-wrapper">
+    <table class="fin-table">
+      <thead><tr><th>ROE</th><th>PER</th><th>영업이익률 추세</th><th>부채비율</th><th>매출/영업이익 성장</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>44%<br><small style="color:#2e7d32">▶ 15% 이상 우수</small></td>
+          <td>~18.7배<br><small style="color:#f57f17">▶ 동종업 대비 적정</small></td>
+          <td>74%(상반기) ↑<br><small style="color:#2e7d32">▶ HBM4 고부가 주도</small></td>
+          <td>46%<br><small style="color:#2e7d32">▶ 100% 이하 양호</small></td>
+          <td>매출 YoY 43%↑<br><small style="color:#2e7d32">▶ 3Q D램 시장 성장</small></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-label">📉 분할 매도 제안 (참고용 — 기술적 저항선 기준)</p>
+  <div class="table-wrapper">
+    <table class="sell-table">
+      <thead><tr><th>구분</th><th>가격</th><th>현재가 대비</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>1차 (30%)</td><td>1,400,000원</td><td>+11.1%</td><td>단기 저항 / 1,328,000 돌파 후</td></tr>
+        <tr><td>2차 (30%)</td><td>1,800,000원</td><td>+42.9%</td><td>52주 고가 중간 목표</td></tr>
+        <tr><td>3차 (30%)</td><td>2,100,000원</td><td>+66.7%</td><td>52주 고가 / 목표가 돌파</td></tr>
+        <tr><td>잔여 (10%)</td><td>-</td><td>-</td><td>추세 추종 보유</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-label">📈 분할 매수 제안 (참고용 — 지지선 기준)</p>
+  <div class="table-wrapper">
+    <table class="buy-table">
+      <thead><tr><th>구분</th><th>가격</th><th>현재가 대비</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>1차 (30%)</td><td>1,250,000원</td><td>-0.8%</td><td>현재가 부근</td></tr>
+        <tr><td>2차 (30%)</td><td>1,100,000원</td><td>-12.7%</td><td>60일선 / 주요 지지구간</td></tr>
+        <tr><td>3차 (30%)</td><td>1,000,000원</td><td>-20.6%</td><td>심리적 지지선 100만원</td></tr>
+        <tr><td>잔여 (10%)</td><td>-</td><td>-</td><td>현금 여력 유지</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-label">📰 최근 뉴스</p>
+  <ul class="news-list">
+    <li>▶ SK하이닉스, 자사주 일일 매수주문량 35만→70만주로 2배 확대 (2026.11.27)</li>
+    <li>▶ SK하이닉스 3Q D램 시장 점유율 28.7%, 외국인 집중 매수 (2026.12.01)</li>
+    <li>▶ 4분기 D램 가격 10~15% 상승 전망 — 공급 타이트 (2026.12.01)</li>
+    <li>▶ 미국 반도체 강세에 하이닉스 1%대 상승·장중 130만원 돌파 (2026.12.01)</li>
+    <li>▶ KB증권 목표주가 350만원, 한국투자증권 320만원 제시 (2026.11)</li>
+  </ul>
+
+  <p class="section-label">📐 기술적 분석</p>
+  <table>
+    <tr><th>이동평균</th><th>RSI(14)</th><th>MACD</th><th>지지선</th><th>저항선</th></tr>
+    <tr><td>5일 ~1,230,000 / 20일 ~1,150,000 / 60일 ~1,050,000</td><td>~60 (중립)</td><td>상승 흐름</td><td>1,096,000~1,100,000원</td><td>1,328,000~1,350,000원</td></tr>
+  </table>
+
+  <p><span class="opinion buy">매수</span> <strong>투자의견:</strong> HBM4 슈퍼사이클 주도·영업이익률 74%·자사주 2배 매입 확대·외국인 대규모 순매수. ROE 44%·부채비율 46%로 재무건전성 양호. 중장기 매수 유효.</p>
+</div>
+
+<!-- ===== ETF ===== -->
+<h3>📦 ETF</h3>
+
+<!-- 490590 -->
+<div class="etf-card">
+  <h3 style="margin-top:0; border:none; padding:0; color:#0277bd;">RISE 미국AI밸류체인데일리고정커버드콜 (490590.KS)</h3>
+  <p class="price">10,150원 <span class="change-up">▲ 추정 +1.3%</span></p>
+  <p>기준일: 2026-12-01 | NAV: ~10,100원 | 괴리율: ~+0.50%</p>
+
+  <table>
+    <tr><th>1개월 수익률</th><th>3개월 수익률</th><th>분배주기</th><th>총보수</th></tr>
+    <tr><td>-19.42%</td><td>데이터 없음</td><td>월배당</td><td>0.35%</td></tr>
+  </table>
+
+  <p class="section-label">구성 종목 Top5 (추정)</p>
+  <table>
+    <tr><th>종목</th><th>비중</th></tr>
+    <tr><td>NVIDIA (NVDA)</td><td>~15%</td></tr>
+    <tr><td>Microsoft (MSFT)</td><td>~12%</td></tr>
+    <tr><td>Amazon (AMZN)</td><td>~10%</td></tr>
+    <tr><td>Meta Platforms (META)</td><td>~8%</td></tr>
+    <tr><td>Alphabet (GOOGL)</td><td>~7%</td></tr>
+  </table>
+
+  <p class="section-label">📉 분할 매도 제안 (참고용)</p>
+  <div class="table-wrapper">
+    <table class="sell-table">
+      <thead><tr><th>구분</th><th>가격</th><th>현재가 대비</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>1차 (30%)</td><td>10,500원</td><td>+3.4%</td><td>단기 저항선</td></tr>
+        <tr><td>2차 (30%)</td><td>11,000원</td><td>+8.4%</td><td>기술적 저항</td></tr>
+        <tr><td>3차 (30%)</td><td>11,800원</td><td>+16.3%</td><td>52주 고가 근접</td></tr>
+        <tr><td>잔여 (10%)</td><td>-</td><td>-</td><td>추세 추종</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-label">📈 분할 매수 제안 (참고용)</p>
+  <div class="table-wrapper">
+    <table class="buy-table">
+      <thead><tr><th>구분</th><th>가격</th><th>현재가 대비</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>1차 (30%)</td><td>10,100원</td><td>-0.5%</td><td>현재가 부근</td></tr>
+        <tr><td>2차 (30%)</td><td>9,500원</td><td>-6.4%</td><td>단기 지지선</td></tr>
+        <tr><td>3차 (30%)</td><td>8,800원</td><td>-13.3%</td><td>52주 저가 근처</td></tr>
+        <tr><td>잔여 (10%)</td><td>-</td><td>-</td><td>현금 여력</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><span class="opinion hold">중립</span> <strong>투자의견:</strong> 월배당 매력적이나, 커버드콜 구조 특성상 강세장에서 수익 상단이 제한됨. AI 섹터 상승 국면에서 직접 주식보다 성과 열위 가능성. 안정적 월현금흐름 목적 투자자에게 적합.</p>
+</div>
+
+<!-- 0023A0 -->
+<div class="etf-card">
+  <h3 style="margin-top:0; border:none; padding:0; color:#0277bd;">SOL 미국양자컴퓨팅TOP10 (0023A0.KS)</h3>
+  <p class="price">21,500원 <span class="change-up">▲ 추정 +2.0%</span></p>
+  <p>기준일: 2026-12-01 | NAV: ~21,300원(추정) | 괴리율: ~+0.94%</p>
+
+  <table>
+    <tr><th>1개월 수익률</th><th>3개월 수익률</th><th>분배주기</th><th>총보수</th></tr>
+    <tr><td>데이터 없음</td><td>데이터 없음</td><td>연 1~2회</td><td>데이터 없음</td></tr>
+  </table>
+
+  <p class="section-label">구성 종목 Top5 (추정)</p>
+  <table>
+    <tr><th>종목</th><th>비중</th></tr>
+    <tr><td>D-Wave Quantum (QBTS)</td><td>~15%</td></tr>
+    <tr><td>IonQ (IONQ)</td><td>~14%</td></tr>
+    <tr><td>IBM (IBM)</td><td>~12%</td></tr>
+    <tr><td>Honeywell (HON)</td><td>~11%</td></tr>
+    <tr><td>Alphabet (GOOGL)</td><td>~10%</td></tr>
+  </table>
+
+  <p class="section-label">📉 분할 매도 제안 (참고용)</p>
+  <div class="table-wrapper">
+    <table class="sell-table">
+      <thead><tr><th>구분</th><th>가격</th><th>현재가 대비</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>1차 (30%)</td><td>23,000원</td><td>+7.0%</td><td>단기 저항선</td></tr>
+        <tr><td>2차 (30%)</td><td>25,500원</td><td>+18.6%</td><td>기술적 목표</td></tr>
+        <tr><td>3차 (30%)</td><td>28,000원</td><td>+30.2%</td><td>52주 고가 근접</td></tr>
+        <tr><td>잔여 (10%)</td><td>-</td><td>-</td><td>추세 추종</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-label">📈 분할 매수 제안 (참고용)</p>
+  <div class="table-wrapper">
+    <table class="buy-table">
+      <thead><tr><th>구분</th><th>가격</th><th>현재가 대비</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>1차 (30%)</td><td>21,000원</td><td>-2.3%</td><td>현재가 부근</td></tr>
+        <tr><td>2차 (30%)</td><td>19,000원</td><td>-11.6%</td><td>지지선</td></tr>
+        <tr><td>3차 (30%)</td><td>17,000원</td><td>-20.9%</td><td>52주 저가 근처</td></tr>
+        <tr><td>잔여 (10%)</td><td>-</td><td>-</td><td>현금 여력</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><span class="opinion buy">매수</span> <strong>투자의견:</strong> 양자컴퓨팅 테마 부각 및 AI 붐 연계로 중장기 성장성 높음. 단, 변동성이 크고 테마 집중 위험 있음. 소액 분산 편입 추천.</p>
+</div>
+
+<!-- 396500 -->
+<div class="etf-card">
+  <h3 style="margin-top:0; border:none; padding:0; color:#0277bd;">TIGER 반도체TOP10 (396500.KS)</h3>
+  <p class="price">36,500원 <span class="change-up">▲ 추정 +1.5%</span></p>
+  <p>기준일: 2026-12-01 | NAV: ~36,350원(추정) | 괴리율: ~+0.41%</p>
+
+  <table>
+    <tr><th>1개월 수익률</th><th>3개월 수익률</th><th>분배주기</th><th>총보수</th></tr>
+    <tr><td>-4.9%(추정)</td><td>데이터 없음</td><td>연 1~2회</td><td>0.45%</td></tr>
+  </table>
+
+  <p class="section-label">구성 종목 Top5 (2026.10 기준)</p>
+  <table>
+    <tr><th>종목</th><th>비중</th></tr>
+    <tr><td>SK하이닉스 (000660)</td><td>25.4%</td></tr>
+    <tr><td>삼성전자 (005930)</td><td>25.3%</td></tr>
+    <tr><td>SK스퀘어 (402340)</td><td>23.4%</td></tr>
+    <tr><td>한미반도체 (042700)</td><td>~8%</td></tr>
+    <tr><td>리노공업 (058470)</td><td>~5%</td></tr>
+  </table>
+
+  <p class="section-label">📉 분할 매도 제안 (참고용)</p>
+  <div class="table-wrapper">
+    <table class="sell-table">
+      <thead><tr><th>구분</th><th>가격</th><th>현재가 대비</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>1차 (30%)</td><td>39,000원</td><td>+6.8%</td><td>단기 저항선</td></tr>
+        <tr><td>2차 (30%)</td><td>43,000원</td><td>+17.8%</td><td>기술적 목표</td></tr>
+        <tr><td>3차 (30%)</td><td>47,000원</td><td>+28.8%</td><td>52주 고가 근접</td></tr>
+        <tr><td>잔여 (10%)</td><td>-</td><td>-</td><td>추세 추종</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-label">📈 분할 매수 제안 (참고용)</p>
+  <div class="table-wrapper">
+    <table class="buy-table">
+      <thead><tr><th>구분</th><th>가격</th><th>현재가 대비</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>1차 (30%)</td><td>36,000원</td><td>-1.4%</td><td>현재가 부근</td></tr>
+        <tr><td>2차 (30%)</td><td>32,000원</td><td>-12.3%</td><td>지지선 / 60일선</td></tr>
+        <tr><td>3차 (30%)</td><td>28,500원</td><td>-21.9%</td><td>52주 저가 구간</td></tr>
+        <tr><td>잔여 (10%)</td><td>-</td><td>-</td><td>현금 여력</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><span class="opinion buy">매수</span> <strong>투자의견:</strong> 삼성전자·SK하이닉스 직접 편입 비중 50% 이상으로 국내 반도체 섹터 직접 노출. 미국 반도체 강세 → 국내 반도체 연동 기대. 중장기 반도체 슈퍼사이클 수혜 유효.</p>
+</div>
+
+<!-- ===== Gemini AI 종합 의견 ===== -->
+<section class="gemini-section">
+  <h2>🔮 Gemini AI 종합 의견</h2>
+  <div class="gemini-content">
+    <p><strong>1. 시장 평가</strong><br>
+    2026년 12월 1일 시장은 미국 증시의 견조한 상승세에 힘입어 국내 KOSPI도 1.21% 상승한 5,284를 기록하며 강세를 보였습니다. 나스닥 역시 1.31% 상승한 24,800으로 마감하며 기술주 중심의 긍정적인 흐름을 이어갔습니다. 달러는 1,328원을 기록했으며, 미국 10년물 국채 금리는 5.06%로 다소 높은 수준을 유지했습니다. 이는 전반적으로 위험자산 선호 심리가 살아나고 있음을 시사합니다.</p>
+
+    <p><strong>2. 미국 반도체 선행지표 → 오늘 시초가 영향</strong><br>
+    미국 반도체 지수(SOX)가 약 5% 급등하며 삼성전자와 SK하이닉스의 시초가에 <strong>강한 긍정적 영향</strong>을 미칠 것으로 예상됩니다. 특히 엔비디아(NVDA, +2.78%), 마이크론(MU, +6.62%), AMD(+8.91%) 등 주요 반도체 기업들의 견조한 상승세는 한국 반도체 섹터 전반에 대한 투자 심리를 고조시킬 것입니다.</p>
+
+    <p><strong>3. 개별 종목 의견</strong><br>
+    <strong>삼성전자 — 매수:</strong> ROE 57%, PER ~6배, 영업이익률 55%, 부채비율 29%라는 탁월한 재무 건전성과 수익성을 자랑합니다. 현재 밸류에이션은 매우 매력적인 수준이며, 반도체 업황 회복 시 가장 큰 수혜를 받을 기업 중 하나입니다.<br>
+    <strong>SK하이닉스 — 매수:</strong> ROE 44%, PER 18.7배, 영업이익률 74%, 부채비율 46%로 삼성전자 대비 PER이 다소 높지만, 높은 영업이익률과 견조한 재무 상태를 유지하고 있습니다. HBM 등 고부가가치 제품에서의 경쟁 우위를 바탕으로 추가적인 성장 잠재력이 있습니다.</p>
+
+    <p><strong>4. 이번 주 일정 영향과 투자 전략</strong><br>
+    이번 주는 미국 고용 지표(12/4), FOMC 금리 결정(12/8-9), CPI(12/10) 등 중요한 경제 지표가 예정되어 있어 변동성 확대 가능성에 유의해야 합니다. 단기적으로는 미국 반도체 강세를 바탕으로 상승 여력이 기대되나, 급등 시 일부 차익 실현도 현명한 전략입니다. 중장기적으로는 반도체 업황 회복 기대감과 두 기업의 견조한 펀더멘털을 고려할 때 현재 구간은 매력적인 매수 기회로 판단됩니다.</p>
+    <p style="font-size:12px;color:#888;margin-top:8px;">※ Gemini 2.5 Flash Lite 모델 생성 — 투자 권유 아님</p>
+  </div>
+</section>
+
+<!-- ===== AI 추천 종목 ===== -->
+<section class="recommend-section">
+  <h2>🤖 AI 추천 종목 — 이번 주 주목할 종목</h2>
+  <p style="color:#888;font-size:13px;">최근 1주일 모멘텀, 거래량, 뉴스, 애널리스트 의견을 종합한 종목입니다. 고정 5개 종목(삼성전자·SK하이닉스·ETF 3종) 제외, 시총 1,000억 미만·테마주 제외.</p>
+
+  <div class="recommend-card">
+    <strong>① 한미반도체 (042700)</strong>
+    <span class="reason-tag">HBM 패키징장비</span>
+    <span class="reason-tag">거래량 급증</span>
+    <span class="reason-tag">AI 수혜</span>
+    <p>HBM4 대응 TC본더 독점 공급 지속. SK하이닉스 자사주 매입 확대 → 협력사 수혜 직접 연동. MU·NVDA 강세 → 패키징 수요 증가 기대.</p>
+  </div>
+
+  <div class="recommend-card">
+    <strong>② 리노공업 (058470)</strong>
+    <span class="reason-tag">반도체 테스트소켓</span>
+    <span class="reason-tag">고마진</span>
+    <span class="reason-tag">AI 서버 수혜</span>
+    <p>AI 반도체 테스트 소켓 수요 증가. 영업이익률 50%+ 고마진 구조. NVDA·AMD 신제품 출시 → 소켓 교체 수요 연동.</p>
+  </div>
+
+  <div class="recommend-card">
+    <strong>③ 삼성전기 (009150)</strong>
+    <span class="reason-tag">MLCC</span>
+    <span class="reason-tag">AI서버 수요</span>
+    <span class="reason-tag">목표가 상향</span>
+    <p>AI 서버용 MLCC 수요 급증 → 단가 상승. 카메라모듈 수익성 개선. 복수 증권사 목표가 상향 중.</p>
+  </div>
+
+  <div class="recommend-card">
+    <strong>④ 이수페타시스 (007660)</strong>
+    <span class="reason-tag">AI서버 PCB</span>
+    <span class="reason-tag">모멘텀</span>
+    <span class="reason-tag">수출주</span>
+    <p>AI 서버 고다층 PCB 주요 공급사. 미국 AI 인프라 투자 확대 직접 수혜. 거래량·주가 모멘텀 지속.</p>
+  </div>
+
+  <div class="recommend-card">
+    <strong>⑤ 에스티아이 (039440)</strong>
+    <span class="reason-tag">반도체 장비</span>
+    <span class="reason-tag">HBM 모멘텀</span>
+    <span class="reason-tag">실적 성장</span>
+    <p>반도체 세정·건조 장비 전문. HBM 공정 증설 → 장비 발주 증가. 2026년 수주 호조·실적 성장세 유효.</p>
+  </div>
+</section>
+
+<div class="footer">
+  본 리포트는 AI가 생성한 참고용 자료이며 투자 권유가 아닙니다.<br>
+  데이터 출처: 네이버금융, 한국경제, investing.com, Yahoo Finance, Benzinga, MoneyToday 등<br>
+  생성: 2026-12-02 KST | 종가 기준: 2026-12-01
+</div>
+
+</body>
+</html>
