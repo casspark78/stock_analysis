@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>주식/ETF 분석 리포트 2026-12-29</title><style>
+    body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f7fa; color: #222; }
+    h1 { color: #1a237e; border-bottom: 3px solid #1a237e; padding-bottom: 10px; }
+    h2 { color: #283593; }
+    h3 { color: #1565c0; border-left: 4px solid #1565c0; padding-left: 10px; margin-top: 40px; }
+    .overall-summary { background: white; border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.10); border-left: 6px solid #1a237e; }
+    .table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; margin-top: 12px; }
+    .summary-table { min-width: 580px; border-collapse: collapse; width: 100%; }
+    .summary-table th { background: #1a237e; color: white; padding: 10px 12px; text-align: left; white-space: nowrap; }
+    .summary-table td { padding: 10px 12px; border-bottom: 1px solid #eee; white-space: nowrap; }
+    .buy { background: #e8f5e9; color: #2e7d32; }
+    .sell { background: #ffebee; color: #c62828; }
+    .hold { background: #fff8e1; color: #f57f17; }
+    .stock-card { background: white; border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .etf-card { background: white; border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-top: 4px solid #0288d1; }
+    .fin-table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; background: #fafbff; }
+    .fin-table th { background: #e8eaf6; color: #1a237e; padding: 8px 10px; font-size: 13px; text-align: center; }
+    .fin-table td { padding: 10px; border-bottom: 1px solid #eee; font-size: 13px; text-align: center; font-weight: 600; }
+    .sell-table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; background: #fff7f2; }
+    .sell-table th { background: #ffe0cc; color: #c2410c; padding: 8px 10px; font-size: 13px; text-align: center; }
+    .sell-table td { padding: 9px; border-bottom: 1px solid #f3e0d5; font-size: 13px; text-align: center; }
+    .buy-table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; background: #f2f7ff; }
+    .buy-table th { background: #d6e4ff; color: #1565c0; padding: 8px 10px; font-size: 13px; text-align: center; }
+    .buy-table td { padding: 9px; border-bottom: 1px solid #dce8f5; font-size: 13px; text-align: center; }
+    .market-overview, .semi-section, .trend-section { background: white; border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .semi-section { border-left: 6px solid #00897b; }
+    .semi-section h2 { color: #00695c; }
+    .semi-implication { margin-top: 14px; padding: 12px 14px; background: #e0f2f1; border-radius: 8px; font-size: 14px; color: #00695c; font-weight: 600; }
+    .trend-section { border-left: 6px solid #5e35b1; }
+    .trend-section h2 { color: #4527a0; }
+    .trend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
+    .trend-card { background: #faf9ff; border-radius: 10px; padding: 14px; }
+    .trend-name { font-size: 14px; font-weight: 700; color: #333; margin-bottom: 6px; }
+    .trend-svg { width: 100%; height: 90px; display: block; }
+    .trend-axis { display: flex; justify-content: space-between; font-size: 11px; color: #999; margin-top: 2px; }
+    .trend-prices { font-size: 12px; color: #666; margin-top: 4px; text-align: right; }
+    .trend-nodata { text-align: center; padding: 24px; font-size: 13px; color: #aaa; }
+    .market-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-top: 12px; }
+    .market-item { background: #f5f7fa; border-radius: 10px; padding: 14px; text-align: center; }
+    .market-name { font-size: 12px; color: #888; margin-bottom: 4px; }
+    .market-value { font-size: 17px; font-weight: bold; color: #222; }
+    .market-change { font-size: 13px; font-weight: 600; margin-top: 2px; }
+    .calendar-section { background: white; border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 6px solid #7b1fa2; }
+    .calendar-section h2 { color: #6a1b9a; }
+    .calendar-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .calendar-table th { background: #f3e5f5; color: #6a1b9a; padding: 8px 10px; text-align: left; font-size: 13px; }
+    .calendar-table td { padding: 8px 10px; border-bottom: 1px solid #eee; font-size: 13px; }
+    .gemini-section { background: linear-gradient(135deg, #e8f5e9, #f1f8e9); border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 6px solid #43a047; }
+    .gemini-section h2 { color: #2e7d32; }
+    .gemini-content { line-height: 1.8; color: #333; }
+    .recommend-section { background: linear-gradient(135deg, #fff8e1, #fffde7); border-radius: 12px; padding: 24px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.10); border-left: 6px solid #f9a825; }
+    .recommend-card { background: white; border-radius: 8px; padding: 16px; margin: 12px 0; border-left: 4px solid #f9a825; }
+    .reason-tag { display: inline-block; background: #fff3e0; color: #e65100; border-radius: 12px; padding: 3px 10px; font-size: 12px; margin: 2px; }
+    .data-source { font-size: 11px; color: #aaa; margin-top: 4px; }
+    .price { font-size: 26px; font-weight: bold; }
+    .change-up { color: #c62828; }
+    .change-down { color: #1565c0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    th { background: #e8eaf6; padding: 8px; text-align: left; }
+    td { padding: 8px; border-bottom: 1px solid #eee; }
+    .opinion { font-size: 16px; font-weight: bold; padding: 6px 16px; border-radius: 8px; display: inline-block; }
+    .news-list { list-style: none; padding: 0; }
+    .news-list li { padding: 6px 0; border-bottom: 1px solid #eee; font-size: 14px; }
+    .tech-box { background: #f8f9fa; border-radius: 8px; padding: 12px 16px; margin: 8px 0; font-size: 13px; line-height: 1.8; }
+    .footer { text-align: center; color: #999; margin-top: 40px; font-size: 13px; }
+    .note-tag { font-size: 11px; color: #aaa; font-style: italic; }
+    .star-high { color: #c62828; font-weight: bold; }
+    .star-mid { color: #ef6c00; }
+    @media (max-width: 600px) {
+      body { padding: 12px; }
+      h1 { font-size: 18px; } h2 { font-size: 16px; } h3 { font-size: 15px; }
+      .overall-summary, .semi-section, .trend-section { padding: 16px 12px; }
+      .summary-table th, .summary-table td { padding: 8px 10px; font-size: 12px; }
+      .fin-table th, .fin-table td, .sell-table th, .sell-table td, .buy-table th, .buy-table td { padding: 6px 4px; font-size: 11px; }
+      .stock-card, .etf-card { padding: 16px; }
+      table { font-size: 13px; } th, td { padding: 6px 8px; }
+    }
+  </style></head><body>
+<h1>📈 주식/ETF 분석 리포트 — 2026-12-29</h1><p>생성 시각: 2026-12-29 KST (화) | <strong>분석 기준: 2026-12-28 종가</strong></p>
+<section class="market-overview"><h2>🌐 시장 현황 (2026-12-28 종가 기준)</h2><div class="market-grid"><div class="market-item"><div class="market-name">KOSPI</div><div class="market-value">5,139.09</div><div class="market-change change-down">-2.05%</div></div><div class="market-item"><div class="market-name">KOSDAQ</div><div class="market-value">737.70</div><div class="market-change change-up">+0.06%</div></div><div class="market-item"><div class="market-name">나스닥</div><div class="market-value">25,090.63</div><div class="market-change change-down">-0.38%</div></div><div class="market-item"><div class="market-name">S&P500</div><div class="market-value">7,418.97</div><div class="market-change change-down">-0.16%</div></div><div class="market-item"><div class="market-name">다우</div><div class="market-value">50,481.92</div><div class="market-change change-down">-0.11%</div></div><div class="market-item"><div class="market-name">원/달러</div><div class="market-value">1,335.8</div><div class="market-change change-up">+1.7원</div></div><div class="market-item"><div class="market-name">미 10년물</div><div class="market-value">데이터 없음</div><div class="market-change "></div></div></div></section>
+<section class="semi-section"><h2>🌙 미국 반도체 선행 지표 (12/28 미국장 마감)</h2><div class="market-grid"><div class="market-item"><div class="market-name">SOX 반도체지수</div><div class="market-value">9,825.07</div><div class="market-change change-up">+0.84%</div></div><div class="market-item"><div class="market-name">마이크론(MU)</div><div class="market-value">746.26달러</div><div class="market-change change-down">-1.81%</div></div><div class="market-item"><div class="market-name">엔비디아(NVDA)</div><div class="market-value">141.85달러</div><div class="market-change change-up">+0.01%</div></div><div class="market-item"><div class="market-name">AMD</div><div class="market-value">484.13달러</div><div class="market-change change-up">+0.63%</div></div><div class="market-item"><div class="market-name">TSMC(TSM)</div><div class="market-value">데이터 없음</div><div class="market-change "></div></div><div class="market-item"><div class="market-name">브로드컴(AVGO)</div><div class="market-value">데이터 없음</div><div class="market-change "></div></div></div><p class="semi-implication">💡 시사점: SOX 상승(+0.84%)이나 마이크론 약세·칩 수출통제법·쿠바 공습 및 배당락 영향으로 보합~약보합 출발 예상(참고용).</p></section>
+<section class="overall-summary"><h2>📊 종합 투자 의견 요약 (2026-12-28 종가)</h2><div class="table-wrapper"><table class="summary-table"><thead><tr><th>구분</th><th>종목</th><th>전일 종가</th><th>등락률</th><th>투자의견</th><th>한줄 근거</th></tr></thead><tbody><tr><td>주식</td><td>삼성전자</td><td>178,700원</td><td class="change-down">-2.72%</td><td><span class="opinion hold">중립</span></td><td>수출통제 우려·배당락(12/29) 변동성, 재무지표 미수집</td></tr><tr><td>주식</td><td>SK하이닉스</td><td>1,134,000원</td><td class="change-down">-3.74%</td><td><span class="opinion hold">중립</span></td><td>대중 AI칩 규제 부담, SOX 반등은 긍정, 재무지표 미수집</td></tr><tr><td>ETF</td><td>RISE 미국AI밸류체인데일리고정커버드콜 (490590)</td><td>데이터 없음</td><td class="">데이터 없음</td><td><span class="opinion hold">중립</span></td><td>종가 확인 불가 — 판단 보류</td></tr><tr><td>ETF</td><td>SOL 미국양자컴퓨팅TOP10 (396500)</td><td>데이터 없음</td><td class="">데이터 없음</td><td><span class="opinion hold">중립</span></td><td>종가 확인 불가 — 판단 보류</td></tr><tr><td>ETF</td><td>TIGER 반도체TOP10 (0023A0)</td><td>데이터 없음</td><td class="">데이터 없음</td><td><span class="opinion hold">중립</span></td><td>종가 확인 불가 — 판단 보류</td></tr></tbody></table></div></section>
+<section class="calendar-section"><h2>🗓 이번 주 주요 일정</h2><table class="calendar-table"><thead><tr><th>날짜</th><th>일정</th><th>중요도</th></tr></thead><tbody><tr><td>12/29(화)</td><td>대부분 종목 배당락일(삼성전자 포함), 한은 BSI</td><td>높음</td></tr><tr><td>12/30(수)</td><td>한국 올해 마지막 거래일, 산업활동동향, 미 FOMC 의사록(한국시간 12/31 새벽)</td><td>높음</td></tr><tr><td>12/31(목)~1/1(금)</td><td>한국 증시 휴장, 1/1 12월 수출 실적 발표</td><td>중</td></tr><tr><td>향후</td><td>미국 대중 AI칩 수출통제법안 발효 여부, 중국 희토류 수출제한 가능성</td><td>높음</td></tr></tbody></table>
+<h3 style="font-size:14px;margin-top:16px;">💰 ETF 분배금 일정</h3><table class="calendar-table"><thead><tr><th>ETF</th><th>분배락일</th><th>지급일</th><th>예상 분배금</th></tr></thead><tbody><tr><td>490590 / 396500 / 0023A0</td><td>데이터 없음</td><td>데이터 없음</td><td>데이터 없음</td></tr></tbody></table></section>
+<h3>🏢 개별 주식</h3><div class="stock-card"><h3 style="margin-top:0">삼성전자 (005930.KS)</h3><div class="price">178,700원 <span class="change-down">-2.72%</span></div>
+<p>수급(KOSPI 전체, 12/28): 개인 -2.17조, 외국인 +약 5,500억, 기관 +약 1.7조<br>거래량·52주 위치·목표가·기술적 지표·뉴스: 데이터 없음<br>하락 배경: 미국 대중 AI칩 수출통제법안 우려, 대주주 양도세 회피 매도</p>
+<table class="fin-table"><tr><th>ROE</th><th>PER</th><th>영업이익률</th><th>부채비율</th><th>매출/영업이익 YoY</th></tr><tr><td>데이터 없음</td><td>데이터 없음</td><td>데이터 없음</td><td>데이터 없음</td><td>데이터 없음</td></tr></table>
+<table class="sell-table"><tr><th>분할 매도</th></tr><tr><td>데이터 없음 (목표가·저항선 미수집, 제안 생략)</td></tr></table>
+<table class="buy-table"><tr><th>분할 매수</th></tr><tr><td>데이터 없음 (지지선·이평선 미수집, 제안 생략)</td></tr></table>
+<p><span class="opinion hold">중립</span> 재무지표 5종 미수집으로 판단 유보. 규제 리스크와 배당락 변동성 병존.</p></div><div class="stock-card"><h3 style="margin-top:0">SK하이닉스 (000660.KS)</h3><div class="price">1,134,000원 <span class="change-down">-3.74%</span></div>
+<p>수급(KOSPI 전체, 12/28): 개인 -2.17조, 외국인 +약 5,500억, 기관 +약 1.7조<br>거래량·52주 위치·목표가·기술적 지표·뉴스: 데이터 없음<br>하락 배경: 미국 대중 AI칩 수출통제법안 우려, 대주주 양도세 회피 매도</p>
+<table class="fin-table"><tr><th>ROE</th><th>PER</th><th>영업이익률</th><th>부채비율</th><th>매출/영업이익 YoY</th></tr><tr><td>데이터 없음</td><td>데이터 없음</td><td>데이터 없음</td><td>데이터 없음</td><td>데이터 없음</td></tr></table>
+<table class="sell-table"><tr><th>분할 매도</th></tr><tr><td>데이터 없음 (목표가·저항선 미수집, 제안 생략)</td></tr></table>
+<table class="buy-table"><tr><th>분할 매수</th></tr><tr><td>데이터 없음 (지지선·이평선 미수집, 제안 생략)</td></tr></table>
+<p><span class="opinion hold">중립</span> 재무지표 5종 미수집으로 판단 유보. 규제 리스크와 배당락 변동성 병존.</p></div>
+<h3>📦 ETF</h3><div class="etf-card"><h3 style="margin-top:0">RISE 미국AI밸류체인데일리고정커버드콜 (490590.KS)</h3><p>종가·NAV·괴리율·수익률·구성종목·분배금·분할 매도/매수: 데이터 없음</p><p><span class="opinion hold">중립</span> 데이터 부족으로 판단 보류</p></div><div class="etf-card"><h3 style="margin-top:0">SOL 미국양자컴퓨팅TOP10 (396500.KS)</h3><p>종가·NAV·괴리율·수익률·구성종목·분배금·분할 매도/매수: 데이터 없음</p><p><span class="opinion hold">중립</span> 데이터 부족으로 판단 보류</p></div><div class="etf-card"><h3 style="margin-top:0">TIGER 반도체TOP10 (0023A0.KS)</h3><p>종가·NAV·괴리율·수익률·구성종목·분배금·분할 매도/매수: 데이터 없음</p><p><span class="opinion hold">중립</span> 데이터 부족으로 판단 보류</p></div>
+<section class="gemini-section"><h2>🔮 Gemini AI 종합 의견</h2><div class="gemini-content"><p>재무지표가 미수집된 상태를 전제로, 제공된 데이터를 바탕으로 종합 분석한 투자 의견을 드립니다.</p><p>1. <b>시장 전반 평가</b>: <br>코스피는 미국의 대중국 AI칩 수출 통제 우려와 대주주 양도소득세 회피 물량이 출회되며 2.05% 급락했습니다. 특히 개인이 2조 원 이상 순매도한 반면, 외국인과 기관은 방어적 매수에 나섰습니다. 코스닥은 강보합 마감해 대형주 중심의 하락 충격이 컸음을 보여줍니다.</p><p>2. <b>미국 반도체 선행지표 영향</b>: <br>뉴욕증시에서 필라델피아 반도체지수(SOX)가 0.84% 상승하며 선방했고 엔비디아, AMD 등 주요 반도체 주가도 보합 내지 소폭 상승했습니다. 다만 마이크론(-1.81%)의 약세와 지정학적 이슈(쿠바 공습)가 혼재되어 있습니다. 이에 따라 오늘 국내 증시의 삼성전자와 SK하이닉스 시초가는 전일 낙폭에 따른 저가 매수세가 유입되며 약보합 출발 후 반시도 양상을 보일 가능성이 큽니다.</p><p>3. <b>종목별 투자의견</b>: <br>• <b>삼성전자(중립)</b>: 수출 통제 리스크와 배당락일(29일) 직후의 변동성을 고려할 때, 단기적으로는 추세적 상승보다 박스권 등락이 예상됩니다. <br>• <b>SK하이닉스(중립)</b>: AI 칩 관련 글로벌 우려와 전일 큰 폭의 하락(-3.74%)을 겪었으나, 필라델피아 반도체지수 반등의 영향으로 낙폭을 일부 만회하는 흐름이 예상됩니다.</p><p>4. <b>이번주 일정 영향과 전략</b>: <br>오늘은 12월 29일 배당락일로 이론상 지수 하락 압력이 존재하며, 30일은 올해 마지막 거래일이자 FOMC 의사록 공개를 앞두고 있어 경계감이 높습니다. 31일~1일 휴장 이후 1월 1일 발표될 12월 수출 지표가 향후 방향성을 결정할 것입니다. 따라서 신규 매수는 자제하고, 연말·연초 변동성을 활용한 리스크 관리 및 1월 수출 데이터 확인 후 대응하는 보수적 전략을 권장합니다.<br></p></div></section>
+<section class="recommend-section"><h2>🤖 AI 추천 종목</h2><p style="color:#888;font-size:13px;">데이터 부족으로 이번 회차 생략. (참고: 12/28 코스닥 바이오·로봇주 강세 — 추천 아님)</p></section>
+<div class="footer">본 리포트는 AI가 생성한 참고용 자료이며 투자 권유가 아닙니다. 일부 데이터는 수집하지 못해 '데이터 없음'으로 표시했습니다.</div></body></html>
